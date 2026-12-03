@@ -12,22 +12,20 @@ const LINE_TEXT = PARTS.join(" ");
 
 const DEST = "/output/entry.txt";
 
-function fail(message) {
-  throw new Error(message);
-}
-
 function gate(line) {
   if (!line || line.length > 140) {
-    fail(`entry is ${line ? line.length : 0} characters, gate needs 1-140`);
+    throw new Error(
+      `entry is ${line ? line.length : 0} characters, gate needs 1-140`,
+    );
   }
   if (line.trim() === "") {
-    fail("entry is only white space");
+    throw new Error("entry is only white space");
   }
-  const found = line.match(/\S+/g) ?? [];
-  if (found.length > 20) {
-    fail(`entry is ${found.length} words, cap is 20`);
+  const words = line.trim().split(/\s+/).filter(Boolean);
+  if (words.length > 20) {
+    throw new Error(`entry is ${words.length} words, cap is 20`);
   }
-  return found.length;
+  return words.length;
 }
 
 const totalWords = gate(LINE_TEXT);
